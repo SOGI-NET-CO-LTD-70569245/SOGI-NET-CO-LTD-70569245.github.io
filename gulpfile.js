@@ -47,6 +47,11 @@ const paths = {
     src: 'src/assets/**/*.{jpg,png,svg}',
     dest: 'dist/assets'
   },
+  // 網站圖示（favicon 等）需放在網站根目錄
+  root: {
+    src: 'src/root/**/*',
+    dest: 'dist/'
+  },
   data: {
     src: 'src/data/**/*.json'
   }
@@ -129,6 +134,11 @@ function media(cb) {
   return merge(tasks);
 }
 
+function root(cb) {
+  return src(paths.root.src)
+    .pipe(dest(paths.root.dest));
+}
+
 function assets(cb) {
   return src(paths.assets.src) // src() can also be placed in the middle of a pipeline to add files to the stream based on the given globs.
     .pipe(dest(paths.assets.dest)); // dest() is given an output directory string
@@ -161,14 +171,15 @@ function watchFiles() {
   watch(paths.js.src, js).on('change', browserSync.reload);
   watch(paths.media.src, media).on('change', browserSync.reload);
   watch(paths.assets.src, assets).on('change', browserSync.reload);
+  watch(paths.root.src, root).on('change', browserSync.reload);
 }
 
 
 /*
  * Specify if tasks run in series or parallel using `gulp.series` and `gulp.parallel`
  */
-const default_build = series(clean, productData, parallel(html, css, js, media, assets), watchFiles);
-const build = series(clean, productData, parallel(html, css, js, media, assets));
+const default_build = series(clean, productData, parallel(html, css, js, media, assets, root), watchFiles);
+const build = series(clean, productData, parallel(html, css, js, media, assets, root));
 // parallel(html, css, scripts, images), watchFiles
 
 /*
@@ -177,6 +188,7 @@ const build = series(clean, productData, parallel(html, css, js, media, assets))
 exports.css = css;
 exports.js = js;
 exports.media = media;
+exports.root = root;
 exports.productData = productData;
 exports.watch = watchFiles;
 exports.output = series(parallel(media,css,js));
