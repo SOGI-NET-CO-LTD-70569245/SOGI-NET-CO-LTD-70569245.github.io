@@ -1,0 +1,20 @@
+{
+  "name": "SOGI 手機王",
+  "short_name": "SOGI 手機王",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "theme_color": "#F8CD46",
+  "background_color": "#F8CD46",
+  "display": "browser"
+}
